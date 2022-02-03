@@ -1,1 +1,3 @@
-Welcome to the imhungry wiki!
+Welcome to the ImHungry wiki!
+
+
