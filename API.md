@@ -33,9 +33,34 @@ You can find the code of the Service in [MobileFoodPointsService.cs](https://git
 
 #### Remarks
 
+I'm not 100% sure about the memory effectiveness of the service. If I would have more time I will do the analysis and probably change how it works. I'm talking about this part:
+```
+        var points = await GetAllMobileFoodPointsAsync();
+
+        var pointsWithDistance = points
+            .Select(p => new { p.Id, Distance = GeoHelper.GetDistance(location, p.Location, Unit.Miles) })
+            .OrderBy(p => p.Distance)
+            .Take(count)
+            .ToList();
+
+        var nearestPoints = new List<MobileFoodPoint>();
+        foreach (var point in pointsWithDistance)
+        {
+            var p = points.First(p => p.Id == point.Id);
+            p.Distance = point.Distance;
+            nearestPoints.Add(p);
+        }
+
+        return nearestPoints;
+```
+
 ### Repository
 
 The repository is responsible to get the CSV data from an external service (using HTTP call), parse it to a business model (MobileFoodPoint) and return the list. To parse the CSV it is using Helper (CsvHelper.MapCsvData method).
+
+You can find the code of the Service in [MobileFoodPointsService.cs](https://github.com/anmalkov/imhungry/blob/feature/returnpoints/src/ImHungry.Api/ImHungry.Api/Services/MobileFoodPointsService.cs) file.
+
+You can find the code of the Repository in [MobileFoodPointsRepository.cs](https://github.com/anmalkov/imhungry/blob/feature/returnpoints/src/ImHungry.Api/ImHungry.Api/Repositories/MobileFoodPointsRepository.cs) file.
 
 ### Models
 
