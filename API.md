@@ -73,3 +73,8 @@ There are three helpers:
 - CsvHelper: it responsible to map a CSV data to a domain model. During the process it also do the filtering of incorrect records, like CSV records that do not have proper coordinates. Code is in [CsvHelper.cs](https://github.com/anmalkov/imhungry/blob/feature/returnpoints/src/ImHungry.Api/ImHungry.Api/Helpers/CsvHelper.cs)
 - GeoHelper: it responsible to calculate the distance between two geo points on the Earth. It can return result in Miles and in Kilometers (who needs that in San Francisco?). The code is in [GeoHelper.cs](https://github.com/anmalkov/imhungry/blob/feature/returnpoints/src/ImHungry.Api/ImHungry.Api/Helpers/GeoHelper.cs)
 - Mapper: it responsible for mapping between domain model and DTO. The code is in [Mapper.cs](https://github.com/anmalkov/imhungry/blob/feature/returnpoints/src/ImHungry.Api/ImHungry.Api/Helpers/Mapper.cs)
+
+## DevOps
+
+There is a GitHub workflow to build and test the application in the main branch. The code is here: [api-ci.yml](https://github.com/anmalkov/imhungry/blob/main/.github/workflows/api-ci.ymlhttps://github.com/anmalkov/imhungry/blob/main/.github/workflows/api-ci.yml)
+I also added the Deploy step to Azure App Service inside the feature/returnpoints branch. The code is here: [api-ci.yml](https://github.com/anmalkov/imhungry/blob/feature/returnpoints/.github/workflows/api-ci.yml)
