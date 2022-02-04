@@ -22,20 +22,28 @@ I designed the application that way:
 
 It's a Minimal API that is responsible to receive a request, parse/validate the input and call the MobileFoodPointsService to process it. In case the parse/validation process for the incoming parameters is not successful, it returns HTTP 400 (Bad request) code.
 After the processing the service returned the results that Facade is transform to Data Transfer Objects (DTOs) and returns them to a caller.
+
 You can find the code of Facade in [Program.cs](https://github.com/anmalkov/imhungry/blob/feature/returnpoints/src/ImHungry.Api/ImHungry.Api/Program.cs) file.
 
 ### Service
 
 The Service layer is responsible to get all data of the all food trucks from the Repository, cache it in memory, find the distance from the received location to all the trucks and then return the nearest ones. To calculate the distance, the service uses the Helper (GeoHelper.GetDistance method). The service is using AbsoluteExpiration cache policy to keep the received data from the Repository for 12 Hours.
 
-###
+You can find the code of the Service in [MobileFoodPointsService.cs](https://github.com/anmalkov/imhungry/blob/feature/returnpoints/src/ImHungry.Api/ImHungry.Api/Services/MobileFoodPointsService.cs) file.
 
+#### Remarks
 
+### Repository
 
+The repository is responsible to get the CSV data from an external service (using HTTP call), parse it to a business model (MobileFoodPoint) and return the list. To parse the CSV it is using Helper (CsvHelper.MapCsvData method).
 
+### Models
 
+The models contains the domain model classes as well as DTO classes/records.
 
+### Helpers
 
-# Code location
-You can find the code here:
-- []()
+There are three helpers:
+- CsvHelper: it responsible to map a CSV data to a domain model. During the process it also do the filtering of incorrect records, like CSV records that do not have proper coordinates. Code is in [CsvHelper.cs](https://github.com/anmalkov/imhungry/blob/feature/returnpoints/src/ImHungry.Api/ImHungry.Api/Helpers/CsvHelper.cs)
+- GeoHelper: it responsible to calculate the distance between two geo points on the Earth. It can return result in Miles and in Kilometers (who needs that in San Francisco?). The code is in [GeoHelper.cs](https://github.com/anmalkov/imhungry/blob/feature/returnpoints/src/ImHungry.Api/ImHungry.Api/Helpers/GeoHelper.cs)
+- Mapper: it responsible for mapping between domain model and DTO. The code is in [Mapper.cs](https://github.com/anmalkov/imhungry/blob/feature/returnpoints/src/ImHungry.Api/ImHungry.Api/Helpers/Mapper.cs)
