@@ -34,7 +34,7 @@ You can find the code of the Service in [MobileFoodPointsService.cs](https://git
 
 #### Remarks
 
-I'm not 100% sure about the memory effectiveness of the service. If I would have more time I will do the analysis and probably change how it works. I'm talking about this part:
+I'm not 100% sure about the memory effectiveness of the service. If I would have more time I would do the analysis (eg using [BenchmarkDotNet](https://github.com/dotnet/BenchmarkDotNet) or a profiler) and probably change how it works. I'm talking about this part:
 ```
         var points = await GetAllMobileFoodPointsAsync();
 
