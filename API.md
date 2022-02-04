@@ -59,6 +59,8 @@ I'm not 100% sure about the memory effectiveness of the service. If I would have
 
 The repository is responsible to get the CSV data from an external service (using HTTP call), parse it to a business model (MobileFoodPoint) and return the list. To parse the CSV it is using Helper (CsvHelper.MapCsvData method).
 
+The Repository takes the URL to call external service from the environment variable IMHUNGRY_CSV_DATA_URL. See Configuration section below.
+
 You can find the code of the Service in [MobileFoodPointsService.cs](https://github.com/anmalkov/imhungry/blob/feature/returnpoints/src/ImHungry.Api/ImHungry.Api/Services/MobileFoodPointsService.cs) file.
 
 You can find the code of the Repository in [MobileFoodPointsRepository.cs](https://github.com/anmalkov/imhungry/blob/feature/returnpoints/src/ImHungry.Api/ImHungry.Api/Repositories/MobileFoodPointsRepository.cs) file.
@@ -73,6 +75,10 @@ There are three helpers:
 - CsvHelper: it responsible to map a CSV data to a domain model. During the process it also do the filtering of incorrect records, like CSV records that do not have proper coordinates. Code is in [CsvHelper.cs](https://github.com/anmalkov/imhungry/blob/feature/returnpoints/src/ImHungry.Api/ImHungry.Api/Helpers/CsvHelper.cs)
 - GeoHelper: it responsible to calculate the distance between two geo points on the Earth. It can return result in Miles and in Kilometers (who needs that in San Francisco?). The code is in [GeoHelper.cs](https://github.com/anmalkov/imhungry/blob/feature/returnpoints/src/ImHungry.Api/ImHungry.Api/Helpers/GeoHelper.cs)
 - Mapper: it responsible for mapping between domain model and DTO. The code is in [Mapper.cs](https://github.com/anmalkov/imhungry/blob/feature/returnpoints/src/ImHungry.Api/ImHungry.Api/Helpers/Mapper.cs)
+
+## Configuration
+
+The Repository takes the URL to call external service from the environment variable IMHUNGRY_CSV_DATA_URL. The Azure App Service as well as integration tests ([ApiTests.cs](https://github.com/anmalkov/imhungry/blob/feature/returnpoints/src/ImHungry.Api/ImHungry.Api.Tests/ApiTests.cs)) configured to use the next URL: https://data.sfgov.org/api/views/rqzj-sfat/rows.csv
 
 ## DevOps
 
