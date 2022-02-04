@@ -15,6 +15,7 @@ Just from the beginning, I decided to use this exercise as a learning opportunit
 # Architecture
 
 I designed the application that way:
+[[https://github.com/anmalkov/imhungry/blob/feature/returnpoints/docs/images/ImHungry-arch.png|alt=ImHungry architecture]]
 
 ## Components
 
